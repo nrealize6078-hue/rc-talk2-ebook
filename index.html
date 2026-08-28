@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="REALIZE CLUB Ver.2 営業トーク集｜社員の人生まで、本気で考える会社へ。　全32ページ分のトーク台本">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e2245">
+<meta property="og:type" content="book">
+<meta property="og:title" content="REALIZE CLUB Ver.2 営業トーク集">
+<meta name="author" content="大橋孝行">
+<meta property="og:description" content="社員の人生まで、本気で考える会社へ。">
+<meta property="og:image" content="cover.jpg">
+<title>REALIZE CLUB Ver.2 営業トーク集</title>
+<style>
+:root{
+  --navy:#0e2245; --deep:#081428; --gold:#c9a24b; --gold-l:#e4c87e; --gold-d:#9c7426;
+  --ink:#2b3648; --muted:#65728a; --mist:#f2f5fa; --line:#dde4ee;
+  --barh:56px; --safeT:env(safe-area-inset-top,0px); --safeB:env(safe-area-inset-bottom,0px);
+  --bar:calc(var(--barh) + var(--safeT));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--bar);background:#e9edf3;color:var(--ink);line-height:1.8;
+  font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",
+    "Meiryo",system-ui,sans-serif;
+  overflow-wrap:anywhere;line-break:strict}
+
+/* ============ 上部固定バー（目次） ============ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--bar);
+  padding:var(--safeT) max(14px,3vw) 0;background:var(--navy);color:#fff;
+  display:flex;align-items:center;gap:12px;box-shadow:0 2px 14px #0e224550}
+.topbar .home{color:var(--gold-l);font-weight:700;font-size:.74rem;letter-spacing:.16em;
+  text-decoration:none;white-space:nowrap;flex:none}
+.topbar .now{flex:1;min-width:0;color:#c6d0e0;font-size:.76rem;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.topbar .now b{color:var(--gold-l);font-weight:700;margin-right:.5em}
+.tocbtn{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 15px;
+  border:1px solid #e4c87e5c;border-radius:19px;background:transparent;color:var(--gold-l);
+  font:700 .8rem/1 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tocbtn:hover{background:#ffffff12;border-color:var(--gold-l)}
+.tocbtn .bars{font-size:1rem;line-height:1}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);
+  transition:width .12s linear}
+
+/* ============ 表紙（表紙画像そのまま） ============ */
+.cover{min-height:calc(100svh - var(--bar));background:#e4e7d6;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px max(14px,3vw) 52px;overflow:hidden}
+.coverart{display:block;width:auto;height:auto;max-width:min(100%,560px);
+  max-height:calc(100svh - var(--bar) - 74px);object-fit:contain;
+  box-shadow:0 16px 44px #3a442a33}
+.cover .scroll{position:absolute;left:0;right:0;bottom:max(14px,var(--safeB));
+  text-align:center;color:#7c8768;font-size:.66rem;letter-spacing:.26em;margin:0}
+.printbtn{position:absolute;z-index:3;right:max(14px,3vw);top:14px;
+  border:1px solid #0e224533;background:#ffffffcc;color:var(--navy);padding:10px 14px;
+  font:700 .64rem/1 inherit;letter-spacing:.12em;cursor:pointer;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.printbtn:hover{background:#fff;border-color:var(--navy)}
+
+/* ============ レイアウト ============ */
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);
+  gap:52px;padding:64px 32px 110px}
+main{background:#fff;padding:16px 66px 74px;box-shadow:0 12px 45px #0e224514}
+
+/* ============ 目次 ============ */
+nav.side{position:sticky;top:calc(var(--bar) + 22px);align-self:start;background:#fff;
+  padding:20px 16px;border-top:5px solid var(--gold);box-shadow:0 8px 30px #0e224514;
+  max-height:calc(100svh - var(--bar) - 44px);overflow-y:auto}
+nav.side h2{margin:0 0 10px;font-size:.7rem;letter-spacing:.24em;color:var(--gold-d);
+  border:0;padding:0}
+.toc .grp{margin:14px 0 4px;padding:6px 8px;background:var(--navy);color:#fff;
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;display:flex;
+  justify-content:space-between;align-items:baseline;gap:8px}
+.toc .grp:first-child{margin-top:0}
+.toc .grp span{color:var(--gold-l);font-weight:400;letter-spacing:.06em;font-size:.64rem}
+.toc a{display:grid;grid-template-columns:34px 1fr;gap:8px;text-decoration:none;
+  color:var(--ink);padding:9px 4px;border-bottom:1px solid var(--line);align-items:start;
+  -webkit-tap-highlight-color:#0e224514}
+.toc .n{color:var(--gold-d);font-weight:700;font-size:.72rem;line-height:1.5;padding-top:.1em}
+.toc .t{font-size:.79rem;line-height:1.5;font-weight:700;color:var(--navy)}
+.toc a[aria-current="true"]{background:var(--mist)}
+.toc a[aria-current="true"] .t{color:var(--gold-d)}
+
+/* ============ 本文 ============ */
+section{padding:52px 0 44px;border-bottom:1px solid var(--line);
+  scroll-margin-top:calc(var(--bar) + 10px)}
+section:last-of-type{border-bottom:0}
+.eyebrow{color:var(--gold-d);font-size:.74rem;font-weight:700;letter-spacing:.16em;margin:0 0 10px}
+.eyebrow .sheet{color:var(--muted);letter-spacing:.04em;margin-left:.7em;font-weight:400}
+h1{color:var(--navy);font-size:clamp(1.36rem,2.8vw,2.1rem);line-height:1.42;margin:0 0 26px;
+  padding-bottom:14px;border-bottom:3px solid var(--navy);font-weight:700}
+
+/* 話す言葉 */
+main p{margin:.4em 0 1.15em;font-size:1.02rem;line-height:1.9;text-align:justify}
+
+/* 演出指示（間・見せる・笑う など） */
+.cue{margin:1.4em 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cue b{display:inline-flex;align-items:center;gap:7px;background:var(--mist);
+  color:var(--navy);border:1px dashed var(--gold);border-radius:999px;
+  padding:.5em 1.05em;font-size:.86rem;font-weight:700;line-height:1.5}
+.cue b:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+
+.endmark{text-align:center;padding:62px 0 6px}
+.endmark .m{color:var(--gold-d);font-size:1.28rem;font-weight:700;letter-spacing:.14em;margin:0}
+.endmark .c{color:var(--navy);font-size:1.02rem;font-weight:700;margin:.55em 0 0}
+.endmark .s{color:var(--muted);font-size:.8rem;margin:.7em 0 0}
+
+/* ============ オーバーレイ目次 ============ */
+#tocpanel{position:fixed;inset:0;z-index:70;background:#fff;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .26s ease;
+  visibility:hidden;padding:calc(16px + var(--safeT)) max(16px,4vw) calc(40px + var(--safeB))}
+#tocpanel.open{transform:translateY(0);visibility:visible}
+#tocpanel .hd{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding-bottom:12px;border-bottom:3px solid var(--navy);margin-bottom:6px}
+#tocpanel .hd p{margin:0;color:var(--navy);font-size:1.35rem;font-weight:700;line-height:1.3}
+#tocpanel .hd small{display:block;color:var(--gold-d);font-size:.6rem;letter-spacing:.26em;
+  font-weight:700;margin-bottom:3px}
+#tocpanel .close{border:0;background:var(--mist);color:var(--navy);width:46px;height:46px;
+  border-radius:23px;font-size:1.25rem;cursor:pointer;flex:none;
+  -webkit-tap-highlight-color:transparent}
+#tocpanel .toc a{padding:14px 2px;min-height:56px;grid-template-columns:40px 1fr}
+#tocpanel .toc .grp{font-size:.74rem;padding:9px 11px;margin:18px 0 6px}
+#tocpanel .toc .n{font-size:.82rem}
+#tocpanel .toc .t{font-size:.95rem}
+
+.topbtn{position:fixed;z-index:50;right:16px;bottom:calc(16px + var(--safeB));
+  width:46px;height:46px;border:0;border-radius:23px;background:#fff;color:var(--navy);
+  font-size:1.05rem;cursor:pointer;box-shadow:0 4px 16px #0e224533;opacity:0;
+  pointer-events:none;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.topbtn.on{opacity:1;pointer-events:auto}
+
+/* ============ 画面幅 ============ */
+@media(max-width:1150px){
+  .layout{grid-template-columns:232px minmax(0,1fr);gap:32px;padding:48px 20px 90px}
+  main{padding:12px 34px 66px}
+}
+@media(max-width:1000px){
+  .layout{display:block;padding:0;max-width:none}
+  main{padding:0 20px 76px;box-shadow:none}
+  nav.side{display:none}
+  section{padding:34px 0 30px}
+  h1{font-size:1.3rem;margin-bottom:20px}
+  main p{font-size:.99rem;line-height:1.88;text-align:left}
+  .cue b{font-size:.83rem}
+}
+@media(max-width:360px){
+  main{padding:0 14px 76px}
+  .topbar{gap:8px}
+  .topbar .now{display:none}
+  .tocbtn{padding:0 12px}
+}
+@media(hover:none){.tocbtn:hover,.printbtn:hover{background:transparent}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tocpanel{transition:none}}
+
+/* ============ 印刷 ============ */
+@media print{
+  @page{size:A4;margin:18mm}
+  body{background:#fff;padding-top:0;font-size:10pt}
+  .topbar,.topbtn,#tocpanel,.printbtn,.cover .scroll,nav.side{display:none!important}
+  .cover{min-height:0;break-after:page;padding:0;background:#fff;display:block}
+  .coverart{max-width:100%;max-height:none;width:100%;box-shadow:none}
+  .layout{display:block;max-width:none;padding:0}
+  main{padding:0;box-shadow:none}
+  section{padding:8mm 0 6mm;break-inside:auto}
+  h1,.cue{break-inside:avoid}
+  h1{break-after:avoid}
+}
+</style>
+</head>
+
+<body id="top">
+
+<header class="topbar">
+  <a class="home" href="#top">REALIZE CLUB</a>
+  <p class="now"><b id="now-no">P1</b><span id="now-ttl">社員の人生まで、本気で考える会社へ。</span></p>
+  <button class="tocbtn" id="tocbtn" type="button"
+          aria-controls="tocpanel" aria-expanded="false">
+    <span class="bars" aria-hidden="true">&#9776;</span>目次</button>
+  <span class="prog" id="prog"></span>
+</header>
+
+<section class="cover" id="cover" aria-label="表紙">
+  <img class="coverart" src="cover.jpg" fetchpriority="high"
+       alt="REALIZE CLUB Ver.2 営業トーク集 ― 社員の人生まで、本気で考える会社へ。／大橋孝行 著">
+  <button class="printbtn" type="button" onclick="window.print()">PRINT / PDF</button>
+  <p class="scroll">SCROLL</p>
+</section>
+
+<div class="layout">
+<nav class="side" aria-label="目次">
+  <h2>CONTENTS</h2>
+  <div class="toc" id="toc-side"></div>
+</nav>
+
+<main>
+
+<section id="p01">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P1｜社員の人生まで、本気で考える会社へ。</h1>
+  <p>社長。今日は、福利厚生サービスの説明というより、「これから会社は、社員さんのどこまでを支援するのか。」そんな話をさせてください。社員さんを大切にする。給与を上げる。休日を増やす。働きやすい環境をつくる。福利厚生を充実させる。いろんな方法があります。でも僕たちは、もう一歩先まで考えました。社員さんって、会社で働くためだけに生きているわけじゃないですよね。</p>
+  <p>仕事だけじゃなく、その人の人生まで大切にする会社をつくれないか。それが、REALIZE CLUBです。社員の人生まで、本気で考える会社へ。まず、社員さんの「仕事の外」を少し見てみたいと思います。</p>
+</section>
+<section id="p02">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P2｜仕事の外にも、人生がある。</h1>
+  <p>社長。会社にいるときは、営業の○○君。事務の○○さん。店長の○○さん。みんな、「社員」ですよね。でも、会社を出たら違います。誰かの夫だったり。妻だったり。お父さんだったり。お母さんだったり。誰かの子どもだったりする。そこには、家族がいる。暮らしがある。お金がある。住まいがある。親がいる。そして、これからの未来がある。</p>
+  <p>つまり、社員さんには——仕事の外にも、人生がある。社員である前に、一人の人間として、一つの人生を生きているんです。そして、その仕事の外の人生って、会社から全部見えるでしょうか。</p>
+</section>
+<section id="p03">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P3｜会社からは、見えない人生がある。</h1>
+  <p>見えないですよね。社員さんは、今日も普通に出社している。仕事をしている。笑っている。でも、その人の頭の中では——「子どもの教育費、これから大丈夫かな。」「俺でも、家って買えるのかな。」「最近、夫婦でちゃんと話せてないな。」「親も歳をとってきた。介護って、何から考えればいいんだろう。」「老後って、結局どうなるんだろう。」いろんなことを考えているかもしれない。でも、会社では普通に働いている。</p>
+  <p>社長。こういう社員さんって、御社にもいそうじゃないですか？</p>
+  <div class="cue"><b>相手の反応を待つ</b></div>
+  <p>たぶん、一人だけじゃないと思うんです。仕事の外で起きている悩みだから、会社からは見えない。でも本人は——仕事の外の悩みも、抱えたまま仕事をしている。じゃあ、なんで僕たちは、こんなに人生のことで迷うんでしょうか。</p>
+</section>
+<section id="p04">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P4｜人生は、教わっていない。</h1>
+  <p>僕は、理由はすごくシンプルだと思っています。人生について、ほとんど教わってないんです。学校では、国語を学んだ。算数を学んだ。理科を学んだ。社会を学んだ。会社に入れば、仕事も教えてもらえます。でも——お金。住まい。万が一。健康。災害。老後。人生100年を生きていくために、ものすごく重要なことなのに。社長。</p>
+  <p>この6つって、どこかで体系的に習いました？</p>
+  <div class="cue"><b>相手に答えてもらう</b></div>
+  <p>ほとんどないですよね。結婚したら、何を考えるのか。子どもが生まれたら、住まい。教育。保険。車。貯蓄。何から考えるのか。親の介護は？自分の老後は？教わってない。でも、もっとすごいのが次なんです。</p>
+</section>
+<section id="p05">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P5｜教わっていない。でも、決めなければならない。</h1>
+  <p>教わってないのに、社会に出た瞬間から——「はい。ここから自分の人生は自分で決めてください。」になるんです。結婚する。家を借りる。車を買う。保険に入る。家を買う。子どもを育てる。健康を守る。親を介護する。老後を生きる。何百万円。何千万円。人生そのものを左右するような判断まで、自分で決めていく。でも、その判断の仕方はほとんど教わってない。</p>
+  <p>だから、間違った人がいるんじゃないんです。知らないまま、みんな一生懸命決めているんです。そして——その判断の積み重ねが、人生になっていく。だから、人生について先に知っていたら、選ぶもの以上に、「選ぶ順番」が変わることがあります。</p>
+</section>
+<section id="p06">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P6｜知っていれば、選ぶ順番が変わる。</h1>
+  <p>例えば、子どもが生まれた。嬉しいですよね。家族が増えた。荷物も増えた。「家族のために、大きな車にしてあげたい。」これ、全然悪くないですよね。むしろ、家族への愛情です。だから僕たちは、大きな車を買うな、なんて話をしたいわけじゃありません。大事なのは——その先まで見た上で決めたかどうか。この先には、住まいがある。</p>
+  <p>教育費がある。保険がある。貯蓄がある。老後もある。それを一度並べて、家族で優先順位を考える。その結果——「いや、それでも今はこの車に乗ろう。」なら、それでいいんです。自分で選んだ人生です。人生教育が変えるのは、答えじゃない。選ぶ順番です。何を選ぶかではない。知った上で、自分で選ぶ。じゃあ、なぜ若いうちから知ることが大事なのか。</p>
+</section>
+<section id="p07">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P7｜困る前に、考える。</h1>
+  <p>それは、まだ選択肢があるうちに考えられるからです。家計が苦しくなってから、家計を考える。健康を崩してから、健康を考える。巨大地震が起きてから、住環境を考える。親の介護が始まってから、介護について家族で話す。老後が近づいてから、老後を考える。もちろん、その時からでもできることはあります。でも——もっと前に知っていたら、もっと多くの選択肢を持てたかもしれない。</p>
+  <p>人生で起きる問題を、全部防ぐことはできません。病気にもなる。災害も起きる。想定外もあります。でも——知っていれば、今からできることがある。僕たちは、これを「未来防衛」と考えています。問題が起きてから助けるだけじゃない。困る前から、自分で考えられる人を増やす。そのために、人生教育が必要なんです。じゃあ、会社が社員さんに、人生の正解を教えるのか。</p>
+  <p>違います。</p>
+</section>
+<section id="p08">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P8｜人生を考えられる会社へ。</h1>
+  <p>会社が、社員さんの人生を決めるわけではありません。「家を買いなさい。」「結婚しなさい。」「この保険に入りなさい。」そんなことをするのが、人生支援経営ではありません。むしろ逆です。社員さん自身が——知る。学ぶ。考える。大切な人と話す。自分で決める。困ったら相談する。その環境を、会社が用意する。会社が、人生の答えを渡すんじゃない。</p>
+  <p>社員さんが、自分で答えを出せるようにする。社員が、自分の人生を自分でつくれる環境を。僕たちは、これを「人生支援経営」と呼んでいます。そして、それを実現するのが、REALIZE CLUBです。ここまで聞くと、一つ疑問が出ると思います。「普通の福利厚生と、何が違うの？」ですよね。</p>
+</section>
+<section id="p09">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P9｜「働く」から「生きる」へ。</h1>
+  <p>もちろん、今ある福利厚生もすごく大切です。休暇。健康支援。食事補助。レジャー。各種割引。働きやすい環境をつくる。全部、社員さんにとって意味があります。でも社長。社員さんって、一日24時間ずっと会社員じゃないですよね。会社を出れば、家族がいる。お金の問題がある。住まいがある。健康がある。親の介護がある。</p>
+  <p>老後がある。つまり、従来の福利厚生が、「働く」を支えてきたとするなら。REALIZE CLUBは、そこから支援範囲を広げる。働く自分だけではなく、生きている自分まで。「働く」を支える福利厚生から、「生きる」を支える福利厚生へ。これが、REALIZE CLUBです。でも、人生支援って、100歳の未来みたいな大きな話だけじゃありません。もっと身近なところから始まります。</p>
+  <p>今日の暮らしです。</p>
+</section>
+<section id="p10">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P10｜社会貢献型 家計改善コンテンツ REALIZE MARKET</h1>
+  <p>まずは、社員さんが今日から感じられる人生支援。REALIZE MARKETです。社長。今、物価が上がっていますよね。食品も。日用品も。光熱費も。会社としては、できるなら給与をどんどん上げてあげたい。でも、毎年ずっと上げ続けるのは、簡単ではありません。だったら、もう一つ考え方があります。入ってくるお金を増やすだけじゃなく、出ていくお金を減らす。</p>
+  <p>いつも買う、食品や日用品をもっとお得にする。例えば、同じ収入でも、毎月の生活費が少し下がったら。その分、社員さんが使えるお金は増えます。家計に、少しゆとりができる。そのゆとりが、貯蓄になるかもしれない。家族との時間に使えるかもしれない。未来のために使えるかもしれない。人生支援は、今日の暮らしから。それが、社会貢献型家計改善コンテンツREALIZE MARKETです。</p>
+  <p>しかも、これ、安く買えるだけじゃありません。</p>
+</section>
+<section id="p11">
+  <p class="eyebrow">PART 1 <span class="sheet">P1〜P11</span></p>
+  <h1>P11｜その買い物が、誰かの未来も助ける。</h1>
+  <p>世の中には、まだ価値があるのに、さまざまな事情で販売しづらくなる商品があります。在庫が多くなった。商品が入れ替わる。パッケージが変わった。一方で、社員さんは、少しでも生活費を抑えたい。だったら——その二つをつなげればいい。社員さんは、お得に買えて、家計が助かる。企業は、まだ価値のある商品を必要な人へ届けられる。</p>
+  <p>在庫ロスも減らせる。さらに、この仕組みから生まれた価値を、子どもたちの未来にもつなげていく。つまり——自分の暮らしを良くする行動が、企業にも。社会にも。誰かの未来にもつながっていく。家計が助かる。その買い物が、誰かの未来も助ける。これが、REALIZE MARKETです。でも社長。ここで、一つ大事なことがあります。</p>
+  <p>どんなに良い人生支援を用意しても——社員さんが使わなかったら、意味がないですよね。だから僕たちは、「何を用意するか」だけじゃなく、「どうしたら使いたくなるか」まで設計しました。ここから、LIFE JOURNEYが始まります。</p>
+</section>
+<section id="p12">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P12｜使われなければ、意味がない。</h1>
+  <p>ここ、REALIZE CLUBでものすごく大事にしているところです。社長。どんなにいい思想でも。どんなにいい機能でも。使われなかったら、意味ないですよね。例えば会社が、「人生教育を用意しました。」「人生設計もできます。」「相談窓口もあります。」「好きなときに使ってください。」って社員さんに渡す。……使いますかね？</p>
+  <div class="cue"><b>少し間</b></div>
+  <p>なかなか使わないと思うんです。だって、今すぐ困ってない人もいる。そもそも、「人生について勉強しよう！」って、自分から思う人もそんなに多くない。だから僕たちは、何をつくるかだけじゃなく、どうしたら使いたくなるか。そこから設計しました。「使ってください。」ではなく、「ちょっとやってみたい。」から始める。</p>
+  <p>LINEに、ちょっと気になるストーリーが届く。一問、答えてみる。すると、自分について一つ気づく。「へえ、俺ってこうなんだ。」すると、もう少し知りたくなる。次を見る。また答える。また気づく。みお先生とも話してみる。すると今度は、自分の未来が少し気になってくる。そして——気がついたら、自分の人生について本気で考え始めている。</p>
+  <p>社員さんに、人生教育を押しつけるんじゃない。自分から、自分の人生に興味を持ってもらう。だから、LIFE JOURNEYは、人生支援を「用意する」だけで終わらせない。人生支援が、「使われる」ところまで設計する。自分の人生に興味を持つための旅。それが、LIFE JOURNEYです。じゃあ、どうやって「気づいたら進んでいる」をつくるのか。</p>
+</section>
+<section id="p13">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P13｜気がつけば、次へ進んでいる。</h1>
+  <p>LIFE JOURNEYは、全社員に、同じ文章を、同じ順番で送るだけではありません。例えばLINEに、「最近、自分の未来について考えたことがありますか？」という問いが届く。「ほとんどない。」と答えた。すると、その答えから、この人は、未来についてどれくらい考えているのか。何に興味があるのか。何をまだ考えていないのか。</p>
+  <p>少しずつ分かってきます。そこに、タグがついていく。例えば、住まいが気になる。老後が不安。子どもがいる。将来についてあまり考えたことがない。そうすると、その人に合わせて、次に届けるストーリーも変わっていく。自分に関係ない話を、延々と見せられるんじゃない。自分のことだから、続きが気になる。一問答える。一つ気づく。もう一問答える。</p>
+  <p>また気づく。その繰り返しで——気がつけば、次へ進んでいる。ストーリー配信。タグ付け。分岐。この3つを使って、同じものを、全員に届けるんじゃなく、一人ひとりに合ったLIFE JOURNEYにしていく。これが、「使われる」ための仕組みです。そして、この旅で最初に知るのは——人生でも、お金でもありません。</p>
+  <p>まず、「自分」です。</p>
+</section>
+<section id="p14">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P14｜自分を知る。LIFE CORE</h1>
+  <p>まず、自分を知る。LIFE CORE。性格波形診断です。社長。これ、単なる性格診断だと思わないでください。僕は、本人にとっても、会社にとっても、かなり大きな意味があると思っています。例えば社員さんが、「もっと会社に貢献したいです。」と言ってきた。経営者からすると、嬉しいですよね。「よし。もっと責任ある仕事を任せてみよう。」「リーダーにしよう。」「将来は管理職候補として育てよう。」善意で、そう考えるかもしれない。でも——本人が言った、「会社に貢献したい。」という言葉は、「管理職になりたい。」という意味とは限らないんです。</p>
+  <p>その人自身をもっと知ってみたら、人を率いることより、一つの専門性を深く磨く方が力を発揮しやすい人かもしれない。大人数をまとめるより、少人数で仕事をする方が得意かもしれない。人に厳しく指示する場面では、大きな負荷を感じる人かもしれない。すると、育て方が変わりますよね。管理職という一本道じゃなく、専門職として伸ばす。</p>
+  <p>プレイヤーとして評価する。まず小さなチームから経験してみる。いろんな選択肢が出てくる。これ、どちらも会社のために頑張りたい人なんです。違うのは、力を発揮しやすい方法。本人の「なりたい」と、会社が考える「なってほしい」は、必ずしも同じではない。だから、その人を知る。強み。弱み。クセ。人との関わり方。力を発揮しやすい環境。</p>
+  <p>負荷がかかりやすい場面。自分に合った働き方。これが分かれば、会社側も、伝え方。任せ方。育て方。を考えやすくなる。善意で、本人に合わない道へ引っ張ってしまうことも減らせる。そして、これは本人にも大きいんです。例えば、「なんで俺、人から頼まれると断れないんだろう。」「なんで、この人と話すとこんなに疲れるんだろう。」「なんで、人前に出るとこんなに緊張するんだろう。」自分の性格を知らなければ、「俺ってダメなのかな。」で終わるかもしれない。でも、自分の傾向が分かれば、「じゃあ、こういう場面ではこう立ち回ってみよう。」に変えられる。</p>
+  <p>さらに、そのLIFE COREを、みお先生も理解する。だから、同じ悩みを相談しても、一般論だけじゃない。その人の性格まで踏まえて、その人に合った考え方や行動を一緒に考えられる。性格を知ることは、人を決めつけることじゃない。その人らしく、力を発揮する方法を見つけること。本人には、自分らしい人生を。会社には、その人らしい育て方を。</p>
+  <p>それが、LIFE COREです。そして、自分を知ったら、次に知るのは——自分が生きている「時代」です。</p>
+</section>
+<section id="p15">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P15｜時代を知る。LIFE SHIFT</h1>
+  <p>自分を知った。でも、自分だけを知っていても、人生は設計できません。なぜなら、自分が生きる時代そのものが、変わっているからです。例えば、僕たちの親世代。学校を出る。会社に入る。結婚する。家を持つ。定年まで働く。老後を暮らす。もちろん、全員がそうではありません。でも、その時代には、その時代なりの「だいたいこう生きればいい」という人生モデルが見えやすかった。でも今は、働き方が違う。</p>
+  <p>家族のかたちも違う。お金の環境も違う。住まいも違う。社会の仕組みも違う。そして——人生そのものが長くなった。つまり、選択肢が増えたんです。これは、すごくいいことです。自由になった。でも——自由になったということは、自分で決めることも増えたということです。親がそうだったから。先輩がそうしたから。友達がそうしているから。</p>
+  <p>みんなそうだから。それだけでは、自分の人生の答えにならなくなってきた。だから、まず自分を知る。そして、自分が生きる時代を知る。自分 × 時代。この二つが揃って、「じゃあ自分は、どう生きる？」を考えられる。「みんなと同じ」から、「自分で考える」時代へ。それが、LIFE SHIFTです。じゃあ、この自分が、この時代をこれから生きていったら——何が起きるんだろう。</p>
+</section>
+<section id="p16">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P16｜これからを知る。LIFE Event Check</h1>
+  <p>次に、これからを知る。LIFE Event Checkです。社長。自分の人生を、100歳まで一本につないで見たことってありますか？意外と、ないと思うんです。例えば、35歳の社員さん。今、本人35歳。子ども3歳。親65歳。10年後。本人45歳。子ども13歳。親75歳。さらに10年後。本人55歳。子ども23歳。</p>
+  <p>親85歳。ここで大事なのは——自分が歳を取るとき、大切な人たちの時間も、一緒に進んでいるということです。その間に、住まい。教育。仕事。健康。親の高齢化。介護。子どもの独立。定年。老後。いろんなことが起こるかもしれない。普段は、全部別々に考えていることです。でも、100歳まで一本につないで見ると——全部、同じ人生の中で起きることだと分かる。</p>
+  <p>自分の時間だけが、進むわけじゃない。家族にも、それぞれの時間がある。だから、一度、自分と大切な人の未来を上から眺めてみる。未来を当てるためじゃありません。未来を見て、今を考えるためです。未来が見えれば、「今、何を考えておく？」が見えてくる。それが、LIFE Event Checkです。そして、この先に何が起こり得るかが見えてくると——次に自然と気になるんです。</p>
+  <p>「じゃあ俺、それぞれについてちゃんと考えてる？」</p>
+</section>
+<section id="p17">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P17｜未設計を知る。LIFE Check42</h1>
+  <p>そこで、未設計を知る。LIFE Check42。人生の健康診断です。ここで大事なのは、問題がないことと、設計できていることは違うということです。例えば今、家計は回っている。住む家もある。保険にも入っている。健康にも、大きな問題はない。本人からすれば——「俺、今のところ大丈夫です。」ですよね。でも、人生100年で見たらどうでしょう。</p>
+  <p>例えば住まい。今、住めているから大丈夫。だけではありません。子育て。健康。災害。老後。そこまで含めて、今の住環境を考えたことがあるか。万が一。「生命保険に入っています。」だけではなく、もし自分に何かあったとき、家族がそのあとどんな暮らしをするのか。そこまで考えたことがあるか。老後も、「いくら貯めればいい？」だけではありません。</p>
+  <p>どこで。誰と。何歳まで働いて。どんな毎日を送りたいのか。こういうことって——聞かれて初めて、「あ、それ考えたことなかった。」って気づくんです。だから、LIFE Check42は、悪いところを探すテストじゃない。点数をつけて、「あなたの人生はダメです。」と言うものでもない。お金。住まい。万が一。健康。</p>
+  <p>災害。老後。6つのテーマを、42の問いで見ていく。そして、自分でも気づいていなかった「未設計」を見つける。未設計が見つかったって、悪いことじゃありません。むしろ——今、気づけたんです。だったら、これから考えればいい。気づくことから、未来は変えられる。それが、LIFE Check42です。じゃあ、未設計が見つかった。</p>
+  <p>次に何をするのか。「老後が未設計だから、保険を買いましょう。」じゃない。「住まいが未設計だから、家を買いましょう。」でもない。まず——学びます。</p>
+</section>
+<section id="p18">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P18｜人生を学ぶ。LIFE Academy42</h1>
+  <p>未設計に気づいたら、まず学ぶ。LIFE Academy42。人生教育です。なぜ、いきなり商品を選ばないのか。知らないまま、専門家に相談したら、その専門家が言っていることが、自分に本当に合っているのか、本人が判断できないからです。だから、まず知る。お金。住まい。万が一。健康。災害。老後。人生100年を生きるために必要なことを学ぶ。</p>
+  <p>まず、知る。判断するための知識を持つ。次に、比べる。メリットだけじゃない。デメリットも知る。そして、考える。「一般的にはどうか」ではなく、「自分の場合はどうか」に置き換える。そして最後に、自分で選ぶ。例えば住まいなら、賃貸が絶対正解。持家が絶対正解。そんな単純な話ではありません。家族も違う。年齢も違う。</p>
+  <p>収入も違う。価値観も違う。未来も違う。だから、僕たちが教えたいのは、人生の正解じゃありません。判断するための知識です。知る。比べる。考える。選ぶ。「答え」を覚えるためじゃない。自分で答えを出せるようになるために。これが、LIFE Academy42です。じゃあ、人生教育があると、実際の人生で何が変わるのか。</p>
+</section>
+<section id="p19">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P19｜人生教育で、選び方が変わる。</h1>
+  <p>例えば、結婚した。人生教育がなければ、まず新居を探す。家具や家電を買う。保険を考える。車を買う。そして数年後、「そろそろ家が欲しいね。」となって、住宅を考える。これ、悪いわけじゃありません。普通です。目の前で必要になったものから、一つずつ考えているだけです。でも、人生教育があれば、一度、視点を引ける。</p>
+  <p>「俺たち、この先どう生きたい？」子どもは？住まいは？仕事は？車は？教育は？老後は？一回全部並べてから、「じゃあ、今は何を選ぶ？」に変えられる。子どもが生まれたときも同じです。必要になったものからその都度考えるのか。住まい。教育。車。保険。貯蓄。老後。家族の未来を一度並べて、優先順位を考えるのか。親の介護も同じです。</p>
+  <p>親が倒れてから、「施設どうする？」「実家どうする？」「お金どうする？」「誰が支える？」と考えるのか。まだ元気なうちに、「お父さん、お母さん。これからどうしたい？」と話しておくのか。人生教育って、未来を全部、計画通りにするためのものではありません。想定外は、必ず起きます。でも——考えたことのある未来と、一度も考えたことのない未来では、そのとき持っている選択肢が違います。</p>
+  <p>僕たちが増やしたいのは、人生の「正解」じゃない。人生の「選択肢」です。起きてから考える人生から、起きる前から考えられる人生へ。それが、人生教育です。これで、自分を知った。時代を知った。これからを知った。未設計に気づいた。必要なことを学んだ。ここまで来て、初めて——「じゃあ、自分はどんな人生を生きたいんだろう。」を考えます。</p>
+</section>
+<section id="p20">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P20｜人生を設計する。LIFE ROAD Map</h1>
+  <p>次は、人生を設計する。LIFE ROAD Map。人生設計書です。社長。世の中にも、ライフプランってありますよね。何歳で結婚する。何歳で家を買う。子どもの教育費がいくらかかる。老後資金がいくら必要になる。そして、将来、お金が足りるのか。もちろん、これもものすごく大切です。でも僕たちは、それだけでは「人生設計」とは言えないと思っています。</p>
+  <p>なぜなら、人生って、お金だけじゃないからです。どんな仕事をしたいのか。誰と生きたいのか。どこで暮らしたいのか。家族と、どんな時間を過ごしたいのか。何歳まで働きたいのか。健康で、何歳まで何をしたいのか。老後を、どんな毎日にしたいのか。まず、「どう生きたい？」がある。その人生を実現するために、お金がある。</p>
+  <p>だから、LIFE ROAD Mapは、お金の計画ではありません。人生の設計書です。まず、LIFE EVENT。この先、自分の人生にどんな出来事が起こりそうなのか。次に、PREP。その未来のために、今から何を準備しておくのか。しかも、お金だけではありません。お金。住まい。万が一。健康。災害。老後。人生の六大項目を横断して考える。</p>
+  <p>例えば、老後にお金が足りないと分かったとします。そこで、「怖いですね。」で終わらない。じゃあ、老後の生活費をどう下げる？住まいは？光熱費は？固定費は？資産をどうつくる？NISAやiDeCoなど、何を学んで、自分に合う方法をどう考える？何歳まで働く？60歳以降も働けるように、今から何を学ぶ？健康は？身体づくりは？</p>
+  <p>つまり——未来を知ることで、今日やることが変わってくる。そして、その未来は、自分一人のものではありません。誰と、何を話しておくのか。LIFE Meeting。さらに、人生の大きな選択になる、保険。賃貸。マイホーム。この3つも、「売りたいもの」から考えるのではなく、本人の人生から見て、おすすめ度はどうか。</p>
+  <p>なぜそう考えるのか。何に注意するのか。なぜ今、確認する必要があるのか。まで整理する。そして、専門知識が必要なら、LIFE Consult。何を相談するのか。誰に相談するのか。どんな順番で相談するのか。そこまで整理する。そして最後に——NOW ACTION。今やることを、最大3つまで。人生100年を見て、最後は、「じゃあ今日、何をする？」まで落とすんです。</p>
+  <p>しかも、これは一般論でつくるわけではありません。これまでの、LIFE CORE。LIFE Event Check。LIFE Check42。LIFE Academy42。みお先生との対話。家族のこと。本人が大切にしていること。それらが、LIFE Recordにつながっている。その人生理解をもとに、AIみお先生が、本人専用のLIFE ROAD Mapをつくる。</p>
+  <p>だから、未来を計算して終わるんじゃない。未来から逆算して、今日を決める。これが、LIFE ROAD Mapです。そして、自分の人生を描いたら、次にやることがあります。大切な人と、その未来を重ねてみるんです。</p>
+</section>
+<section id="p21">
+  <p class="eyebrow">PART 2 <span class="sheet">P12〜P21</span></p>
+  <h1>P21｜大切な人と話す。LIFE Meeting</h1>
+  <p>次は、大切な人と話す。LIFE Meeting。人生会議です。自分の人生を設計すると、「自分はこう生きたい。」が少しずつ見えてきます。でも社長。人生って、一人で完結しないですよね。自分には、自分の未来がある。奥さんには、奥さんの未来がある。旦那さんには、旦那さんの未来がある。子どもにも。親にも。それぞれ、大切にしたい人生があります。</p>
+  <p>例えば、本人は、「45歳までには家を持ちたい。」と思っている。でも、パートナーは、「今は家より、子どもとの時間を増やしたい。」と思っているかもしれない。本人は、「俺は75歳まで働くぞ。」と思っている。でも、パートナーは、「65歳くらいから、二人で旅行したい。」と思っているかもしれない。どちらが正しいとか、そういう話じゃありません。</p>
+  <p>話してなければ、分からないんです。夫婦って、毎日いろんな話をしますよね。「今日何食べる？」「子どもの迎えお願い。」「明日何時に帰る？」でも——「俺たち、これからどう生きたい？」って、ちゃんと話す時間は、意外と少ない。だから、LIFE ROAD Mapをつくったら、「見ておいて。」で終わらない。ROAD Mapが、誰と、何について、話した方がいいのか。</p>
+  <p>その議題まで整理します。住まい。これから、どこで暮らしたい？子ども。どんな子育てをしたい？仕事。お互い、これからどう働きたい？親。介護が必要になる前に、何を話しておく？老後。何歳まで働いて、その先をどう暮らしたい？まず、自分の未来を伝える。次に、相手の未来を聞く。すると、「え、そんなこと考えてたんだ。」が出てくる。</p>
+  <p>それでいいんです。人生会議は、全員の意見を同じにする会議じゃありません。大切な人が、どんな人生を望んでいるのか。それを知るための会議です。私の人生から、私たちの人生へ。そして社長。ここが、会社の人生支援としてもすごく大事だと思っています。会社が、一人の社員さんに人生を考える環境を届けた。その社員さんが、家に帰って、パートナーと話す。</p>
+  <p>子どもの未来について話す。親とも話す。つまり——会社が届けた人生支援が、社員さん一人で終わらない。家族まで届くんです。これが、LIFE Meetingです。そして、家族で未来について話してみると、次に出てくるのは——「じゃあ、これをどう実現する？」です。家をどうする？保険は？親の介護は？結婚は？ここから先は、全部自分たちで調べる必要はありません。</p>
+  <p>必要なときに、必要な専門家の力を借りる。次は、相談して実現する。LIFE Consultです。</p>
+</section>
+<section id="p22">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P22｜相談して、実現する。LIFE Consult</h1>
+  <p>ここまでで、自分を知った。時代を知った。これからを知った。未設計に気づいた。必要なことを学んだ。自分の人生を設計した。そして、大切な人とも未来について話した。すると次に出てくるのは——「じゃあ、どうやって実現する？」です。人生は、設計して終わりじゃありません。ここからは、必要な専門家の力を借りればいい。</p>
+  <p>例えば、保険。賃貸。マイホーム。リフォーム。結婚。育児。介護。マイカー。全部、自分自身が専門家になる必要はありません。必要になったときに、必要な専門家へ相談すればいい。だから、REALIZE CLUBには、人生に関わるさまざまな専門相談窓口があります。ただ社長。ここで大事なのは、「相談窓口がたくさんあります。」ということじゃないんです。</p>
+  <p>普通、住宅会社へ相談したら、住宅の話から始まりますよね。保険会社へ相談したら、保険の話から始まる。車屋さんなら、車から始まる。当たり前です。でも、REALIZE CLUBでは、その前にずっと、その人の人生を考えてきています。自分を知った。時代を知った。未来を見た。未設計に気づいた。学んだ。ROAD Mapをつくった。</p>
+  <p>家族とも話した。つまり、相談する頃には、本人自身も、「自分は、どんな人生を送りたいのか。」をかなり考えている。そして、REALIZE CLUB側にも、その人がどんな人生を考えてきたのか、人生理解がつながっている。だから、例えば住宅相談でも、「なんとなく家が欲しいんです。」から始まる相談じゃない。「自分たちは、こういう未来を考えています。</p>
+  <p>その未来を実現するために、住まいをどうするか相談したいです。」という状態から始められる。これ、相談の質が全然違うと思いませんか？相談が始まる前から、人生理解が始まっている。商品からではなく、人生から相談を始める。描いた人生を、現実へ動かすための相談窓口。それが、LIFE Consultです。でも社長。</p>
+  <p>専門家に相談しようと思ったとき、今までは、そこからもう一つ大変なことがありました。「誰に相談する？」です。</p>
+</section>
+<section id="p23">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P23｜相談先を探す、から解放する。</h1>
+  <p>社長。今、何か大きな買い物や相談をしようと思ったら、まず何をします？Webで調べますよね。検索する。比較サイトを見る。口コミを見る。Instagramを見る。ホームページを見る。今って、情報がものすごくたくさんあります。しかも、Webマーケティングの技術がすごく上がっています。正直、どこの会社も、めちゃくちゃ良く見えるんです。</p>
+  <p>ホームページを見ると、「お客様第一。」「親身に対応。」「安心のサポート。」「豊富な実績。」だいたい、いいことが書いてありますよね。だから——「よく見える会社」と、「本当にいい会社」を、Webだけで見分けるのって、結構難しいと思うんです。僕なんか、Instagramで出てきた服がめちゃくちゃカッコよく見えて、何回か買ったんですけど。</p>
+  <p>届いたら、「縫製どうなってんだ、これ（笑）」みたいなの、何回もあります（笑）服なら、まだ笑い話で済むんです。でも、住宅。保険。介護。結婚。人生に大きく関わることで、それをやりたくないですよね。しかも、会社を選べたとしても、もう一つあります。誰が担当になるか。口コミがすごく良かった。でも、その口コミを書かれた担当者が、自分を担当してくれるとは限らない。</p>
+  <p>会社は選べても、担当者までは選びきれない。最後は——担当者ガチャ。ですよね（笑）しかも、これを人生で何か起きるたびに繰り返す。家なら、住宅会社を探す。保険なら、保険会社を探す。介護なら、介護の相談先を探す。結婚なら、結婚相談所を探す。検索して。比較して。口コミを見て。問い合わせて。そして毎回、「初めまして。</p>
+  <p>家族構成は……」から始める。これ、お金だけじゃなく、時間もものすごく使っているんです。REALIZE CLUBは、ここを変えたい。まず、人生理解。その人が、どんな人生を考えてきたのか。何を大切にしているのか。そこから始める。次に、最適提案。「何を売るか」ではなく、「この人に今、何が必要なのか。」から考える。</p>
+  <p>そして、経済合理性。余計な中間コストを抑えて、利用者へのメリットにつなげていく。さらに、時間合理性。探す。比べる。問い合わせる。毎回説明し直す。その時間を減らす。そして、信頼性。必要なときには、信頼できる専門家へつなぐ。人生で何か起きるたびに、相談先探しから始めなくていい。人生の中に、相談できる場所を最初から持っておく。</p>
+  <p>僕たちがつくりたいのは、単なる相談窓口ではありません。人生100年時代の、相談インフラです。でも社長。ここで、一つ疑問が出ると思います。「なんでREALIZE CLUBは、そんなにその人の人生を理解できるの？」その答えが、LIFE Recordです。</p>
+</section>
+<section id="p24">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P24｜人生をつなぐ。LIFE Record</h1>
+  <p>人生って、変わりますよね。独身だった人が結婚する。子どもが生まれる。仕事が変わる。収入が変わる。家を持つ。親が歳をとる。そして、本人の価値観だって変わっていく。だから、人生設計も、一回つくって終わりじゃない。人生支援も、一回やって終わりじゃダメなんです。例えば、LIFE COREをやった。Check42をやった。</p>
+  <p>Academyで学んだ。ROAD Mapをつくった。家族と話した。専門家に相談した。でも、それが全部バラバラで終わってしまったら、次に何か起きたとき、またゼロからですよね。だから、つなぐ。自分のこと。性格。気づいたこと。学んだこと。描いた未来。家族と話したこと。相談したこと。そして、みお先生との対話。</p>
+  <p>それらが、一人の人生としてつながっていく。それが、LIFE Recordです。僕たちは、人生カルテと考えています。病院にも、カルテがありますよね。毎回、全部ゼロから説明するのではなく、これまでのことを踏まえて診てもらえる。人生支援にも、それがあっていいと思うんです。例えば、5年前にROAD Mapをつくった。</p>
+  <p>そのときは、独身だった。でも今は、結婚して、子どもも生まれた。だったら——「5年前の人生設計が間違っていました。」じゃない。人生が変わったんだから、ROAD Mapも変えればいい。「今の人生に合わせて、もう一度考えましょう。」と、続きから支援できる。だから、みお先生も、毎回初対面のAIじゃない。人生が変われば、LIFE Recordも変わる。</p>
+  <p>Recordが変われば、みお先生の人生理解も深くなる。そして、相談も、よりその人専用になっていく。ただ社長。ここは、すごく大事です。人生の何もかもを、記録するという考え方ではありません。人生のすべてを記録するのではありません。より幸せな人生を歩むために、必要なことだけを。記録することが目的じゃない。</p>
+  <p>その人を、支援し続けることが目的です。人生が続く。Recordが続く。支援が続く。それが、LIFE Recordです。そして、ここまで社員さんは、支援される側でした。でも——支援された人が、今度は誰かを支援する人になったら。</p>
+</section>
+<section id="p25">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P25｜支援する人を増やす。人生診断士</h1>
+  <p>ここまで、社員さんは、人生について学んだ。自分の未来を考えた。家族とも話した。自分自身も支援された。すると、周りの人への声のかけ方も変わると思うんです。例えば同僚から、「家を買おうと思ってるんだけど、どう思う？」って聞かれた。今までなら、「いいんじゃない？」「俺は賃貸派だな。」「今は金利が……」って、自分の価値観で答えていたかもしれない。でも、人生について学んだ人なら、こう言える。</p>
+  <p>「家を買うかどうかの前に、一回、これからの人生全体から考えてみない？」これ、全然違いますよね。人生診断士は、住宅の専門家になる資格じゃありません。保険の専門家でもない。介護の専門家でもない。人生の正解を教える人でもない。その人自身が、自分の答えを見つけられるように、一緒に人生を整理できる人。そして、専門知識が必要なら、自分で無理に答えず、専門家へつなぐ。</p>
+  <p>そんな人を、社会に増やしていく。それが、人生診断士です。社長。例えば、会社に100人社員さんがいる。その中から、10人。20人。人生について学んで、誰かの未来を一緒に考えられる人が生まれたら。家族に伝わる。同僚に伝わる。友人に伝わる。子どもにも伝わる。会社で始まった人生教育が、会社の外へ広がっていく。</p>
+  <p>社員を支援する会社から、支援できる社員が育つ会社へ。そして、人生を支援できる「人」を増やすなら——もう一つ、増やしたいものがあります。人生を支援する、「会社」です。</p>
+</section>
+<section id="p26">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P26｜支援する会社を増やす。Bマーク</h1>
+  <p>社長。今って、採用ページを見ると、「社員を大切にしています。」って、いろんな会社が書いていますよね。もちろん、本当にそう思っていると思います。給与を上げる。休日を増やす。働きやすい環境をつくる。福利厚生を充実させる。全部、社員を大切にすることです。でも、REALIZE CLUBを導入する会社は、さらにその先までできる。</p>
+  <p>人生について学べる。自分の未来を考えられる。家族と未来について話せる。困ったら、みお先生に相談できる。必要なら、専門家にも相談できる。人生診断士になって、今度は誰かを支援することもできる。そこまでやって——「私たちは、社員さんの仕事だけじゃなく、人生まで大切にする会社です。」と言える。だったら、そんな会社を、社会から見えるようにしたい。</p>
+  <p>それが、人生支援経営認定法人。Bマークです。これは、ロゴを一つ増やすためのマークじゃありません。社員へ。社員の家族へ。これから入社する人へ。地域へ。社会へ。「私たちは、人の人生を大切にする会社です。」と伝える。そして、社長自身も、「うちは、人の人生を大切にする会社であり続ける。」と決める。外向けのブランドであると同時に、内向けの約束でもある。</p>
+  <p>これは、ただのマークではない。人の人生を大切にする、会社の意思表示です。そして社長。ここまでずっと、社員さんのために何ができるか、という話をしてきました。でも——社員さんを本気で大切にすることは、結果として、会社にも返ってきます。</p>
+</section>
+<section id="p27">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P27｜人を大切にする会社は、強くなる。</h1>
+  <p>ここまで、僕、ほとんど会社の利益の話をしてないですよね。ずっと、社員さんの話をしています。これ、意図的なんです。採用力を上げるために、人生支援しましょう。離職率を下げるために、人生支援しましょう。僕たちは、その順番では考えていません。まず、社員さんを本気で大切にする。人生について学べる。未来を考えられる。</p>
+  <p>家族とも話せる。困ったら相談できる。会社が、そこまで環境を用意してくれた。社員さんが、「この会社、俺の仕事だけじゃなく、俺の人生まで考えてくれてるな。」と思ってくれたら。会社との関係って、変わると思うんです。「この会社で長く働きたい。」と思う人が増えるかもしれない。「この会社のために頑張りたい。」と思う人が増えるかもしれない。</p>
+  <p>友達に、「うちの会社、結構いいよ。」と言ってくれるかもしれない。家族から、「いい会社で働いてるね。」と言ってもらえるかもしれない。そして、お金。住宅。家族。介護。将来。そういう人生の悩みを、一人で抱え込まずに相談できることで、仕事に向き合いやすくなる人もいると思います。その結果として——定着。エンゲージメント。</p>
+  <p>仕事への集中。採用。企業価値。会社にも、返ってくる。でも、この順番が大切なんです。会社のために、社員の人生を利用しない。社員の人生を大切にした結果、会社も強くなる。社員を大切にすることと、会社を強くすることは、本来、対立しないんです。人を大切にする会社だから、人が集まる。人を大切にする会社だから、人が残る。</p>
+  <p>人を大切にする会社だから、人が頑張れる。人を大切にする会社は、人から大切にされる会社になる。それが、人生支援経営です。ただ社長。ここまで見て、一つ思いませんでした？「これ、会社で全部やるの？」って（笑）</p>
+</section>
+<section id="p28">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P28｜会社がするのは、環境を用意すること。</h1>
+  <p>社長。ここまで見て、一つ思いませんでした？「これ、会社で全部やるの？」って（笑）社員さんに、人生教育して。人生設計を手伝って。家族の相談を聞いて。住宅。保険。介護。社員さん100人いたら、100人分。無理ですよね（笑）安心してください。社長がやるわけではありません。人事の方が、社員全員のプライベートを把握するわけでもありません。</p>
+  <p>むしろ——会社は、そこまで知らなくていいんです。人生支援経営って、会社が社員さんの人生を管理することじゃありません。会社がすることは、もっとシンプルです。人生を考えられる環境を、用意すること。まず、会社がREALIZE CLUBを導入する。「うちの会社には、自分の人生について学び、考え、相談できる環境があります。」その入口を、会社が用意する。</p>
+  <p>そこから先は、REALIZE CLUBが支えます。LIFE JOURNEYで、自分の人生に興味を持ってもらう。みお先生が、24時間伴走する。LIFE Recordが、その人の人生をつないでいく。必要になったら、LIFE Consultで専門家へ相談できる。そして社員さん自身が、自分を知る。時代を知る。</p>
+  <p>これからを知る。未設計を知る。人生を学ぶ。人生を設計する。大切な人と話す。相談して実現する。つまり——人生の主役は、最後まで社員さん本人です。会社は、社員の人生を把握しなくていい。社員自身が、自分の人生を把握できるようにする。会社が人生を決めるんじゃない。社員が、自分の人生を自分でつくれる環境を、会社がつくる。</p>
+  <p>それが、人生支援経営です。そして社長。もし、こういう会社が、一社だけじゃなくて。10社。100社。1,000社。もっと増えていったら。その先に、どんな社会ができるでしょう。</p>
+</section>
+<section id="p29">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P29｜未来へつなぐ。</h1>
+  <p>一人の社員さんが、自分の人生に興味を持つ。人生について、学ぶ。未来を考える。家に帰って、大切な人と未来について話す。その家庭で育った子どもが、「自分の人生って、自分で考えていいんだ。」と思える。人生について学んだ人が、今度は、誰かの未来を一緒に考えるようになる。そんな人が、一人、また一人と増えていく。</p>
+  <p>そして、人生を大切にする会社が、一社、また一社と増えていく。その文化が、会社から家庭へ。家庭から地域へ。地域から社会へ。そして——次の世代へ。社長。僕たちが、REALIZE CLUBで本当にやりたいことは、福利厚生サービスを一つ増やすことではありません。人生について考えることが、特別じゃない社会をつくりたいんです。</p>
+  <p>自分の未来を知る。学ぶ。考える。備える。困ったら相談する。大切な人の未来も一緒に考える。そんな文化を、次の世代へ残していきたい。100年後。僕たちは、もうここにはいないと思います。でも——今つくった文化は、100年後に残すことができる。</p>
+  <div class="cue"><b>ここでページを見てもらう</b><b>3〜5秒、間</b></div>
+  <p>100年後の子どもたちに、希望ある未来を。それが、REALIZE CLUBが目指している未来です。</p>
+  <div class="cue"><b>余韻を残す</b></div>
+  <p>……と。</p>
+  <div class="cue"><b>少し表情を緩める</b></div>
+  <p>ここまで、めちゃくちゃ真面目な話をしてきました。でも社長。最後に、一番気になるところがありますよね。「で、いくらなの？」ですよね（笑）</p>
+</section>
+<section id="p30">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P30｜社員一人あたり、牛丼一杯ほど。</h1>
+  <div class="cue"><b>ページを見せる</b></div>
+  <p>…………。みお先生、最後、めちゃくちゃ牛丼食ってますけど（笑）ここまでずっと、清楚だったんですけどね（笑）</p>
+  <div class="cue"><b>一度、一緒に笑う</b></div>
+  <p>社員さん100人の会社なら、月額5万円。一人あたりにすると——月500円です。だいたい、牛丼一杯くらいです（笑）</p>
+  <div class="cue"><b>ここで笑いを引っ張らない</b><b>表情を戻す</b><b>少し間</b></div>
+  <p>でも社長。この500円で支えるのは、今日のお昼じゃありません。</p>
+  <div class="cue"><b>間</b></div>
+  <p>社員さんの、これからの人生です。自分を知る。時代を知る。100歳までの未来を見る。自分がまだ考えていなかったことに気づく。人生について学ぶ。自分専用の人生設計書をつくる。大切な人と、未来について話す。困ったら、24時間、みお先生に相談できる。必要なら、信頼できる専門家にも相談できる。そして、その人の人生は、LIFE Recordにつながっていく。</p>
+  <p>一回支援して、終わりじゃない。人生が変われば、また一緒に考える。そして、人生について学び、自分自身が支援された人が、今度は、誰かの未来を一緒に考えられる人になるかもしれない。社員さん一人あたり、月500円。その金額で会社が、「あなたの仕事だけじゃなく、あなたの人生も大切にしています。」と、言葉だけではなく、仕組みとして届けることができる。</p>
+  <div class="cue"><b>少し間</b></div>
+  <p>社長。御社の社員さんにも、この環境を届けませんか。</p>
+  <div class="cue"><b>言ったら黙る</b><b>相手の反応を待つ</b></div>
+</section>
+<section id="p31">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P31｜人生支援経営を、今日から始める。</h1>
+  <div class="cue"><b>相手が前向きならページを見せる</b></div>
+  <p>ありがとうございます。導入自体は、難しいものではありません。まず、お申し込み。次に、導入準備。そして、社員さんへREALIZE CLUBをご案内する。そこから、LIFE JOURNEYがスタートします。会社が、社員さん一人ひとりに「人生について勉強してください。」と追いかけるわけではありません。会社がつくるのは、入口です。</p>
+  <p>その先は、LIFE JOURNEYとみお先生が伴走する。だから、人生支援経営を始めるために、社長が新しい部署をつくる必要もない。人事が、人生相談の専門家になる必要もない。まずは、社員さんが自分の人生を考えられる環境を会社に用意する。そこから始めます。</p>
+  <div class="cue"><b>QR・申込導線を案内</b></div>
+</section>
+<section id="p32">
+  <p class="eyebrow">PART 3 <span class="sheet">P22〜P32</span></p>
+  <h1>P32｜社員の人生まで、本気で考える会社へ。</h1>
+  <div class="cue"><b>P32を見せる</b><b>基本的に話さない</b><b>数秒、ページを見てもらう</b></div>
+  <p>社員の人生まで、本気で考える会社へ。</p>
+  <div class="cue"><b>間</b><b>必要な場合のみ最後に一言</b></div>
+  <p>社長。一緒に、人生支援する会社をつくりましょう。</p>
+  <div class="cue"><b>終了</b></div>
+</section>
+
+<div class="endmark">
+  <p class="m">REALIZE CLUB</p>
+  <p class="c">社員の人生まで、本気で考える会社へ。</p>
+  <p class="s">一緒に、人生支援する会社をつくりましょう。　大橋孝行 著</p>
+</div>
+
+</main>
+</div>
+
+<button class="topbtn" id="topbtn" type="button" aria-label="ページ先頭へ">&#8593;</button>
+
+<div id="tocpanel" role="dialog" aria-modal="true" aria-label="目次" aria-hidden="true">
+  <div class="hd">
+    <p><small>CONTENTS</small>目次</p>
+    <button class="close" id="tocclose" type="button" aria-label="目次を閉じる">&#215;</button>
+  </div>
+  <div class="toc" id="toc-panel"></div>
+</div>
+
+<script>
+window.__CH__ = [{"no": "P1", "id": "p01", "title": "社員の人生まで、本気で考える会社へ。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P2", "id": "p02", "title": "仕事の外にも、人生がある。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P3", "id": "p03", "title": "会社からは、見えない人生がある。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P4", "id": "p04", "title": "人生は、教わっていない。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P5", "id": "p05", "title": "教わっていない。でも、決めなければならない。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P6", "id": "p06", "title": "知っていれば、選ぶ順番が変わる。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P7", "id": "p07", "title": "困る前に、考える。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P8", "id": "p08", "title": "人生を考えられる会社へ。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P9", "id": "p09", "title": "「働く」から「生きる」へ。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P10", "id": "p10", "title": "社会貢献型 家計改善コンテンツ REALIZE MARKET", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P11", "id": "p11", "title": "その買い物が、誰かの未来も助ける。", "eyebrow": "", "group": "PART 1", "groupRange": "P1〜P11"}, {"no": "P12", "id": "p12", "title": "使われなければ、意味がない。", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P13", "id": "p13", "title": "気がつけば、次へ進んでいる。", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P14", "id": "p14", "title": "自分を知る。LIFE CORE", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P15", "id": "p15", "title": "時代を知る。LIFE SHIFT", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P16", "id": "p16", "title": "これからを知る。LIFE Event Check", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P17", "id": "p17", "title": "未設計を知る。LIFE Check42", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P18", "id": "p18", "title": "人生を学ぶ。LIFE Academy42", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P19", "id": "p19", "title": "人生教育で、選び方が変わる。", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P20", "id": "p20", "title": "人生を設計する。LIFE ROAD Map", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P21", "id": "p21", "title": "大切な人と話す。LIFE Meeting", "eyebrow": "", "group": "PART 2", "groupRange": "P12〜P21"}, {"no": "P22", "id": "p22", "title": "相談して、実現する。LIFE Consult", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P23", "id": "p23", "title": "相談先を探す、から解放する。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P24", "id": "p24", "title": "人生をつなぐ。LIFE Record", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P25", "id": "p25", "title": "支援する人を増やす。人生診断士", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P26", "id": "p26", "title": "支援する会社を増やす。Bマーク", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P27", "id": "p27", "title": "人を大切にする会社は、強くなる。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P28", "id": "p28", "title": "会社がするのは、環境を用意すること。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P29", "id": "p29", "title": "未来へつなぐ。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P30", "id": "p30", "title": "社員一人あたり、牛丼一杯ほど。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P31", "id": "p31", "title": "人生支援経営を、今日から始める。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}, {"no": "P32", "id": "p32", "title": "社員の人生まで、本気で考える会社へ。", "eyebrow": "", "group": "PART 3", "groupRange": "P22〜P32"}];
+</script>
+<script>
+(function () {
+  "use strict";
+  var CH = window.__CH__;
+
+  /* ---- 目次を組み立てる（上部バーのパネル / 側面固定の2箇所へ） ---- */
+  function build(el) {
+    var h = "", group = null;
+    CH.forEach(function (c) {
+      if (c.group && c.group !== group) {         // PARTごとの区切り
+        group = c.group;
+        h += '<p class="grp">' + group + '<span>' + (c.groupRange || '') + '</span></p>';
+      }
+      h += '<a href="#' + c.id + '" data-id="' + c.id + '">' +
+           '<span class="n">' + c.no + '</span>' +
+           '<span class="t">' + c.title +
+           (c.eyebrow ? '<span class="e">' + c.eyebrow + '</span>' : '') +
+           '</span></a>';
+    });
+    el.innerHTML = h;
+  }
+  var side = document.getElementById("toc-side");
+  var panelToc = document.getElementById("toc-panel");
+  if (side) build(side);
+  build(panelToc);
+
+  /* ---- オーバーレイ目次の開閉（iOS のスクロール飛びを防ぐ） ---- */
+  var box = document.getElementById("tocpanel"),
+      btn = document.getElementById("tocbtn"),
+      cls = document.getElementById("tocclose"),
+      topb = document.getElementById("topbtn"),
+      lockY = 0;
+
+  function open() {
+    lockY = window.scrollY || window.pageYOffset;
+    document.body.style.position = "fixed";
+    document.body.style.top = -lockY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    box.classList.add("open");
+    box.setAttribute("aria-hidden", "false");
+    btn.setAttribute("aria-expanded", "true");
+    cls.focus();
+  }
+  function close() {
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden", "true");
+    btn.setAttribute("aria-expanded", "false");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    window.scrollTo(0, lockY);
+  }
+  btn.addEventListener("click", open);
+  cls.addEventListener("click", close);
+
+  /* パネル内リンク：先に閉じてから、復元位置に邪魔されずに移動する */
+  panelToc.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    var id = a.dataset.id;
+    close();
+    var el = document.getElementById(id);
+    if (el) {
+      /* close() が scrollTo で復元した直後に動かす（rAF は不可視タブで止まる） */
+      setTimeout(function () {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", "#" + id);
+      }, 0);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("open")) close();
+  });
+
+  topb.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---- 読了バー・トップへ戻るボタン ---- */
+  var prog = document.getElementById("prog");
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    topb.classList.toggle("on", y > 700);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+
+  /* ---- 現在地（上部バーの表示と目次のハイライト） ---- */
+  var links = document.querySelectorAll(".toc a");
+  var nowNo = document.getElementById("now-no");
+  var nowTtl = document.getElementById("now-ttl");
+  var byId = {};
+  CH.forEach(function (c) { byId[c.id] = c; });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id, c = byId[id];
+        links.forEach(function (a) {
+          a.setAttribute("aria-current", a.dataset.id === id ? "true" : "false");
+        });
+        if (c) {
+          nowNo.textContent = c.no === "--" ? "" : c.no;
+          nowTtl.textContent = c.title;
+        }
+      });
+    }, { rootMargin: "-18% 0px -72% 0px" });
+    document.querySelectorAll("main section").forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body></html>
